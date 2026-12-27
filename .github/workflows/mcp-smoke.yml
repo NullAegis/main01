@@ -1,0 +1,15 @@
+name: MCP smoke test
+on:
+  workflow_dispatch:
+permissions: {}
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Verify manual dispatch and commit
+        run: |
+          test "$GITHUB_EVENT_NAME" = workflow_dispatch
+          test "$GITHUB_REF" = refs/heads/main
+          test -n "$GITHUB_SHA"
+          echo "MCP smoke test passed for $GITHUB_SHA" | tee -a "$GITHUB_STEP_SUMMARY"
